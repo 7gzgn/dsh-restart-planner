@@ -1,6 +1,6 @@
 {
   "name": "dsh-restart-planner",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "description": "让 agent 自己能安排宿主重启：排程、到点动手，重启完自动接着刚才没做完的事继续。 Let the agent restart its own DSH host: schedule it, run it, and resume the same session afterwards.",
   "type": "module",
   "main": "lib/index.js",
@@ -40,7 +40,8 @@
     "鑷姩閲嶅惎"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=18",
+    "dsh": ">=0.2.0-rc.2 <0.4.0-0"
   },
   "scripts": {
     "test": "node test/smoke.mjs"
@@ -62,7 +63,8 @@
       "dshReleases": {
         "0.2.0-rc.2": "compatible",
         "0.2.1-rc.2": "compatible",
-        "0.2.2-rc.1": "compatible"
+        "0.2.2-rc.1": "compatible",
+        "0.3.0-rc.1": "compatible"
       }
     },
     "bundle": {
@@ -71,8 +73,8 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.4 <5.0.0",
-    "@deepseek-ai/dsh-system-prompt": ">=0.2.0-rc.2 <0.3.0-0",
-    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.2 <0.3.0-0"
+    "@deepseek-ai/dsh-system-prompt": ">=0.2.0-rc.2 <0.4.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.2 <0.4.0-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-system-prompt": {

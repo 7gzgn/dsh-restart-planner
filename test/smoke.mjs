@@ -162,10 +162,13 @@ check('newId 形如 时间戳-随机', () => {
 });
 check('renderReport 覆盖空值与 ok 两种情况', () => {
   assert.match(renderReport(null), /还没有重启记录/);
-  const text = renderReport({ id: 'x', state: 'ok', reason: '装插件', newPid: 42, downtimeMs: 3200 });
+  const text = renderReport({ id: 'x', state: 'ok', reason: '装插件', newPid: 42, downtimeMs: 3200, healthy: true });
   assert.match(text, /重启完成/);
   assert.match(text, /装插件/);
   assert.match(text, /3\.2 秒/);
+  // 没有健康检查结论（healthy 不为 true）时，不能把 downtimeMs 当停机时长报出去
+  const unverified = renderReport({ id: 'x', state: 'ok', reason: '装插件', newPid: 42, downtimeMs: 3200 });
+  assert.doesNotMatch(unverified, /3\.2 秒/);
 });
 check('agoText 说人话', () => {
   assert.equal(agoText(new Date(Date.now() - 5000)), '5 秒前');

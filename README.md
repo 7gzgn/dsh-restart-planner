@@ -177,8 +177,11 @@ dsh-restart-planner cancel
 
 ## 兼容性
 
-- **声明范围（peerDependencies 显式区间）：`>=0.2.0-rc.2 <0.3.0-0`**，覆盖整个 0.2 线（含 0.2.0 正式版）。
+- **声明范围（`engines.dsh`）：`>=0.2.0-rc.2 <0.4.0-0`**，覆盖 0.2 线（含 0.2.0 正式版）与 0.3 线（含 0.3.0-rc.1）。
   **下限 = 我实际验证过的版本，上限 = 下一个大版本** —— 没验证过的大版本不声称兼容。
+- **为什么改用 `engines.dsh`**：从 0.3.0 起，DSH 的兼容性判定只认 `engines.dsh`（没有它才看 `@deepseek-ai/dsh*` peerDependencies），
+  `dsh.compatibility.dshReleases` 这张表已不被任何代码读取。旧版只写 peer 区间 `>=0.2.0-rc.2 <0.3.0-0`，
+  于是在 0.3.0-rc.1 上被整包拒绝（"与当前 DSH 版本不兼容"）。**注意：`engines.dsh` 一旦存在就单独作数，peer 区间不再参与判定。**
 - **运行时主动降级**：拿不到 `@deepseek-ai/dsh-tools` 的 `defineTool` → 退化成恒等函数；`ctx.systemPrompt` 没有 `section` → 跳过公告段；拿不到 `ctx.webServer.port` → 少一项健康检查（不报错）。宿主 API 有出入时，它**少一项能力，而不是把你整个 DSH 拖崩**。
 - **平台**：
 
@@ -186,7 +189,8 @@ dsh-restart-planner cancel
   |---|---|
   | Windows + DSH 桌面端 0.2.0-rc.2 | ✅ 实测（真机重启验证，含"helper 活过自己杀掉的进程链"） |
   | Windows + `dsh web`（CLI） | ✅ 走同一套 helper（自动回退到普通子进程路径） |
-  | macOS / Linux | ⚠️ 代码在 `lib/helper.mjs`，**没有在真机上跑过** —— 按本插件的诚实标准，标为未验证 |
+  | macOS + DSH 0.3.0-rc.1 | ✅ 插件装载 + `self_restart`（`status` 体检 / helper resolve）实测通过；**真机「停机→拉起」仍要等 [macOS 补丁](https://github.com/7gzgn/dsh-restart-planner/pull/1) 合入** |
+  | Linux | ⚠️ 代码在 `lib/helper.mjs`，**没有在真机上跑过** —— 按本插件的诚实标准，标为未验证 |
 
 - 依赖：Windows 侧用系统自带的 PowerShell（5.1 即可，纯 ASCII 脚本，不挑编码）；不需要管理员权限、不需要计划任务。
 
